@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vla-autopsy"
+version = "0.1.0"
+description = "Evidence-led robustness evaluation for vision-language-action policies"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+robotics = ["lerobot[smolvla]"]
+hub = ["huggingface-hub"]
+
+[project.scripts]
+vla-autopsy = "autopsy.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["packages"]
+
+[tool.pytest.ini_options]
+pythonpath = ["packages"]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+]
+

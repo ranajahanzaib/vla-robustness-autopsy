@@ -1,0 +1,18 @@
+{
+  "name": "vla-autopsy-workspace",
+  "private": true,
+  "packageManager": "pnpm@10.6.3",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "web:check": "pnpm --filter @vla-autopsy/web check",
+    "web:build": "pnpm --filter @vla-autopsy/web build",
+    "web:dev": "pnpm --filter @vla-autopsy/web dev",
+    "cf:dev": "uv run vla-autopsy cloudflare dev",
+    "cf:deploy": "uv run vla-autopsy cloudflare deploy"
+  },
+  "devDependencies": {
+    "wrangler": "*"
+  }
+}
