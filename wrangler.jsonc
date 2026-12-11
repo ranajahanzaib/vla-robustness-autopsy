@@ -1,0 +1,9 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "vla-autopsy-reports",
+  "compatibility_date": "2026-12-09",
+  "assets": {
+    "directory": "./reports",
+    "not_found_handling": "404-page"
+  }
+}

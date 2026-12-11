@@ -13,21 +13,38 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
-      # Uncomment and adjust the steps below to match your project's setup
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.6.3
 
-      # - name: Install dependencies
-      #   run: npm ci
+      - name: Install dependencies
+        run: make setup
 
-      # - name: Lint
-      #   run: npm run lint
+      - name: Run tests
+        run: make test
 
-      # - name: Run tests
-      #   run: npm test
+      - name: Check types
+        run: make typecheck
 
-      # - name: Build
-      #   run: npm run build
+      - name: Lint and build
+        run: make lint build
+
+      - name: Validate static report deployment config
+        run: uv run vla-autopsy cloudflare validate
