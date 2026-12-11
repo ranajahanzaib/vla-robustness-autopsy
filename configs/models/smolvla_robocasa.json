@@ -1,0 +1,27 @@
+{
+  "repo_id": "lerobot/smolvla_robocasa",
+  "revision": null,
+  "weight_hash": null,
+  "provenance_status": "upstream_schema_documented_local_checkpoint_unverified",
+  "observation": {
+    "state_key": "observation.state",
+    "state_dimension": 16,
+    "image_size_hw": [256, 256],
+    "image_layout": "HWC",
+    "image_dtype": "uint8",
+    "expected_policy_cameras": ["observation.images.camera1", "observation.images.camera2", "observation.images.camera3"],
+    "source_camera_to_policy_camera": {
+      "observation.images.robot0_agentview_left": "observation.images.camera1",
+      "observation.images.robot0_agentview_right": "observation.images.camera2",
+      "observation.images.robot0_eye_in_hand": "observation.images.camera3"
+    }
+  },
+  "action": {
+    "dimension": 12,
+    "range": [-1.0, 1.0],
+    "normalization_statistics": "pending_exact_checkpoint_config_inspection"
+  },
+  "control_frequency_hz": null,
+  "reset_policy_state_between_episodes": true,
+  "preflight": "Require exact checkpoint revision, weight hashes, feature names, image order, embodiment and action normalization before running. Reject any mismatch."
+}

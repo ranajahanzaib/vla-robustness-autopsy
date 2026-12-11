@@ -1,0 +1,16 @@
+{
+  "environment_id": "robocasa365",
+  "revision": null,
+  "simulator": "RoboCasa365 via LeRobot RoboCasa environment",
+  "robot_embodiment": "PandaOmron",
+  "observation_state_dimension": 16,
+  "action_dimension": 12,
+  "camera_remap": {
+    "observation.images.robot0_agentview_left": "observation.images.camera1",
+    "observation.images.robot0_agentview_right": "observation.images.camera2",
+    "observation.images.robot0_eye_in_hand": "observation.images.camera3"
+  },
+  "task_candidates": ["CloseFridge", "OpenCabinet", "OpenDrawer", "TurnOffStove"],
+  "compatibility_status": "task_and_schema_names_documented_upstream_simulator_revision_and_checkpoint_not_locally_validated",
+  "asset_downloads": "explicit_only; use RoboCasa lightwheel assets before any evaluation"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "cpu-smoke-plan",
+  "model": {"repo_id": "lerobot/smolvla_robocasa", "revision": null},
+  "environment": {"id": "robocasa365", "revision": null, "status": "unverified"},
+  "tasks": ["CloseFridge"],
+  "seeds": [7],
+  "perturbations": ["camera", "robot_pose", "object_layout"],
+  "severity": "mild",
+  "verdict_criteria": {
+    "minimum_valid_baseline_rollouts": 20,
+    "minimum_baseline_success_rate": 0.8,
+    "maximum_paired_breakage_rate": 0.1
+  },
+  "description": "Planning-only smoke configuration; it does not execute model inference or simulation."
+}
